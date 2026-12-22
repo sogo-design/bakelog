@@ -104,7 +104,7 @@ export const settings = {
       <dl class="set-sum">
         <div><dt>PC との同期</dt><dd class="${st.state === 'error' ? 'warn-t' : ''}">${sync.STATUS_TEXT[st.state]}${st.at ? html` <span class="n">${fmtTime(st.at)}</span>` : ''}</dd></div>
         <div><dt>この端末の保存量</dt><dd>${est?.usage != null ? html`<span class="n">${mb(est.usage)}</span> MB${est.quota ? html`<small>使える量の目安 <span class="n">${mb(est.quota) > 1024 ? `${(est.quota / 1073741824).toFixed(0)} GB` : `${mb(est.quota)} MB`}</span></small>` : ''}` : '調べられません'}</dd></div>
-        <div><dt>アプリの版</dt><dd><span class="n">Ver.3.0</span>${build ? html`<small class="n">build ${build}</small>` : ''}</dd></div>
+        <div><dt>アプリの版</dt><dd><span class="n">Ver.3.2</span>${build ? html`<small class="n">build ${build}</small>` : ''}</dd></div>
       </dl>
       ${D.standalone() ? '' : html`<section class="card inst"><h2>ホーム画面に追加する</h2>${!secure ? html`<p>いまの接続(http)では、ホーム画面への追加・オフライン・通知が使えません。README の「スマートフォンで使う」にある https での開き方を使ってください。</p>` : D.isIOS ? html`<p>Safari の共有ボタン ${icon('share')} から「ホーム画面に追加」を選びます。通知は、追加したアイコンから開いたときだけ使えます。</p>` : html`<p>ブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」を選びます。</p><button class="btn" data-act="install">追加する</button>`}</section>`}
 
