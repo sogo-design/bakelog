@@ -1,0 +1,134 @@
+/* BAKE LOG デザイントークン(Ver.3.0。色は Ver.2.0 のまま、文字の大きさと余白の基準を整えた)
+   題材は琺瑯のバットとボウル。Ver.2.0 で青みを減らし、
+   生成りの地・墨の文字・落ち着いた紺の縁・焼き色の 4 つにまとめた。
+   色・太さ・角丸を変えるときはこのファイルだけを直す。
+   修正前のデザインは archive/v1.1-design/(Ver.1.1)と archive/v2.0-design/(Ver.2.0)に残してある。 */
+
+@font-face {
+  font-family: 'BL Ysabeau';
+  src: url('../assets/fonts/ysabeau.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* 和文は Noto Sans JP(SIL OFL 1.1)をアプリに同梱する。どの端末でも確認した画面と同じ字で出る。
+   可変書体なので 400・500・600・700 をそのまま出せ、仮名詰め(palt)も効く。
+   収録はかな・JIS 第1水準・画面で使う文字(tools/build-fonts.mjs)。収録外の字だけ端末の書体になる。 */
+@font-face {
+  font-family: 'BL Noto';
+  src: url('../assets/fonts/noto-sans-jp.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* 地と文字:生成りの地に墨の文字 */
+  --bg: #f7f5ef;
+  --surface: #fffefb;
+  --sunk: #efece4;
+  --ink: #252722;
+  --ink-2: #4a4c44;
+  --ink-3: #64665d;      /* 補足。地・面のどちらでも 4.5:1 以上 */
+  --line: #dddad2;       /* 区切りの罫 */
+  --edge: #aba698;       /* 入力欄・枠のボタンの縁 */
+
+  /* 琺瑯の縁(主要な操作・選択中) */
+  --rim: #283c50;
+  --rim-press: #1c2b3a;
+  --on-rim: #ffffff;
+  --rim-soft: #e7ebef;
+
+  /* 焼き色(進行中・評価)、発酵の色(いま・次の印)、バター(暗い面の上の操作) */
+  --crust: #9c5a31;
+  --crust-soft: #f4e7da;
+  --ferment: #f0e4b9;
+  --butter: #f3d378;
+  --bad: #a3271b;
+  --bad-soft: #f6e2dd;
+
+  /* 写真や暗い面の上に重ねる影の色(R G B) */
+  --shade: 37 39 34;
+
+  /* 太さ(Ver.2.0 §3) */
+  --w-r: 400;   /* 本文・補足 */
+  --w-m: 500;   /* 材料名・一覧の項目名 */
+  --w-s: 600;   /* ボタン・セクション見出し */
+  --w-b: 700;   /* 画面タイトル・重要な数値・タイマー */
+
+  /* 書体 */
+  /* 数字と欧文。和文が混ざったら Noto Sans JP で出す */
+  --f-num: 'BL Ysabeau', var(--f-ja);
+  --f-ja: 'BL Noto', 'Noto Sans JP', -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  /* 見出し:欧文と数字は Ysabeau、和文は Noto Sans JP */
+  --f-title: 'BL Ysabeau', var(--f-ja);
+  --f-body: var(--f-ja);
+
+  /* 文字の大きさ(Ver.3.0 §4.1)。台に置いたスマホを少し離れて見る前提で、補足でも 12px を下回らない
+     12 補足 / 14 補足・一覧の説明 / 16 本文・入力 / 19 小見出し・材料名 / 26 画面の題名 / 32 主要な数値 / 44 大きな数値 */
+  --t-xs: 0.75rem;
+  --t-s: 0.875rem;
+  --t-m: 1rem;
+  --t-l: 1.1875rem;
+  --t-xl: 1.625rem;
+  --t-2xl: 2rem;
+  --t-3xl: 2.75rem;
+  --t-logo: 1.75rem;
+
+  /* 余白(Ver.3.0 §5):4 最小 / 8 関連する要素 / 12 文字のまとまり / 16〜20 左右・枠の内側 / 24〜32 区切り / 40 大きな区切り */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+
+  /* 余白は 4 の倍数。角丸は 2 種類(小さな写真・札と、ボタン・入力欄・パネル)と丸だけ */
+  --gut: 20px;
+  --tap: 48px;
+  --r-s: 4px;
+  --r-m: 8px;
+
+  --nav-h: 64px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --kb: 0px;
+  /* 動き(Ver.3.0 §16):自然に減速する標準と、すっと消える退出。長さは 100〜300ms */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.4, 0, 1, 1);
+  --d-tap: 100ms;
+  --d-s: 180ms;
+  --d-m: 200ms;
+  --d-l: 280ms;
+}
+
+@media (max-width: 359px) {
+  :root { --gut: 16px; --t-xl: 1.5rem; --t-2xl: 1.75rem; --t-3xl: 2.375rem; --t-logo: 1.625rem; }
+}
+
+/* 暗い表示:明るい表示を反転させず、夜の台所で眩しくない墨色の面を別に決める。
+   面(カード)と地の明るさの差を少し広げ、紺は彩度を落とした灰青にする */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121519;
+  --surface: #1b1f25;
+  --sunk: #242931;
+  --ink: #eceae4;
+  --ink-2: #bdbab2;
+  --ink-3: #9c998f;
+  --line: #2e333b;
+  --edge: #4f5560;
+  --rim: #a9bcd0;
+  --rim-press: #c3d1df;
+  --on-rim: #13202d;
+  --rim-soft: #222c38;
+  --crust: #e0a06e;
+  --crust-soft: #36271c;
+  --ferment: #3a3422;
+  --butter: #e9c766;
+  --bad: #f09a8f;
+  --bad-soft: #3b2120;
+  --shade: 0 0 0;
+}
