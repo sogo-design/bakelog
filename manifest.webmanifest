@@ -1,0 +1,24 @@
+{
+  "name": "BAKE LOG",
+  "short_name": "BAKE LOG",
+  "description": "製パンのレシピ・工程・記録をまとめるアプリ",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "製パンを始める", "url": "./#/bake" },
+    { "name": "クイック記録", "url": "./#/quick" },
+    { "name": "冷凍庫", "url": "./#/freezer" }
+  ]
+}
